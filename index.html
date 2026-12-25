@@ -1,0 +1,474 @@
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRIMEAPP</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- QEYDIYYAT EKRANI -->
+    <div class="welcome-screen">
+
+        <video class="bg-video" autoplay muted loop playsinline>
+            <source src="./PRİMEAPP/assets/primeapp-bg.mp4" type="video/mp4">
+        </video>
+
+        <div class="welcome-content">
+            <div class="auth-card">
+
+                <div class="auth-logo">
+                    PRIME<span>APP</span>
+                </div>
+
+                <h2>Hesabını yarat</h2>
+
+                <p class="auth-description">
+                    PRIMEAPP dünyasına xoş gəlmisən!
+                </p>
+
+                <form id="registerForm">
+
+                    <input class="auth-input" id="firstName"
+                        type="text" placeholder="Adın" required>
+
+                    <input class="auth-input" id="lastName"
+                        type="text" placeholder="Soyadın" required>
+
+                    <input class="auth-input" id="email"
+                        type="email" placeholder="E-poçt ünvanın" required>
+
+                    <input class="auth-input" id="password"
+                        type="password"
+                        placeholder="Şifrə (ən azı 6 simvol)"
+                        minlength="6" required>
+
+                    <button class="auth-button" type="submit">
+                        QEYDİYYAT
+                    </button>
+
+                </form>
+
+                <div class="auth-switch">
+                    Artıq hesabın var?
+                    <button type="button" id="showLogin">Daxil ol</button>
+                </div>
+
+                <form id="loginForm" style="display: none;">
+
+                    <input class="auth-input" id="loginEmail"
+                        type="email" placeholder="E-poçt ünvanın" required>
+
+                    <input class="auth-input" id="loginPassword"
+                        type="password" placeholder="Şifrən" required>
+
+                    <button class="auth-button" type="submit">
+                        DAXİL OL
+                    </button>
+
+                    <div class="auth-switch">
+                        Hesabın yoxdur?
+                        <button type="button" id="showRegister">
+                            Qeydiyyat
+                        </button>
+                    </div>
+
+                </form>
+
+                <div class="auth-message" id="authMessage"></div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ƏSAS PANEL -->
+    <div class="main-app" id="mainApp" style="display: none;">
+
+        <aside class="sidebar">
+
+            <div class="side-logo">PRIME<span>APP</span></div>
+
+            <p class="menu-title">ƏSAS MENYU</p>
+
+            <a class="menu-item active">⌂ Ana səhifə</a>
+            <a class="menu-item">▦ Planlarım</a>
+
+            <a class="menu-item" id="openSocialCenter">
+                🌍 PRIME SOCIAL
+            </a>
+
+            <a class="menu-item">◎ Məqsədlərim</a>
+            <a class="menu-item">✎ Qeydlərim</a>
+            <a class="menu-item">▣ Təqvim</a>
+            <a class="menu-item">◷ Xatırlatmalar</a>
+
+            <div class="sidebar-bottom">
+                <a class="menu-item">⚙ Tənzimləmələr</a>
+                <p>PRIMEAPP v1.0</p>
+            </div>
+
+        </aside>
+
+
+        <main class="dashboard-main">
+
+            <header class="topbar">
+
+                <div>
+                    <span class="top-label">PERSONAL WORKSPACE</span>
+                    <h2>İdarəetmə paneli</h2>
+                </div>
+
+                <div class="profile">
+                    <span class="notification">♧</span>
+                    <div class="avatar">P</div>
+                    <span>İstifadəçi</span>
+
+                    <button onclick="primeLogout()" class="auth-button">
+                        ÇIXIŞ
+                    </button>
+                </div>
+
+            </header>
+
+
+            <section class="hero-panel">
+                <div>
+                    <span class="hero-label">PRIMEAPP • YOUR FUTURE</span>
+                    <h1>Xoş gəlmisən!</h1>
+                    <p>Bu gün öz gələcəyin üçün bir addım at.</p>
+                </div>
+
+                <div class="hero-symbol">✦</div>
+            </section>
+
+
+            <section class="section-heading">
+                <div>
+                    <h2>İdarəetmə bölmələri</h2>
+                    <p>Bütün imkanların bir məkanda.</p>
+                </div>
+            </section>
+
+
+            <section class="dashboard">
+
+                <div class="dashboard-card">
+                    <div class="card-icon">▦</div>
+                    <h2>PLANLA</h2>
+                    <p>Gündəlik işlərini və planlarını təşkil et.</p>
+                    <span class="card-arrow">↗</span>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-icon">◎</div>
+                    <h2>MƏQSƏDLƏRİM</h2>
+                    <p>Gələcək hədəflərini müəyyənləşdir.</p>
+                    <span class="card-arrow">↗</span>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-icon">✎</div>
+                    <h2>QEYDLƏRİM</h2>
+                    <p>Fikirlərini və vacib məlumatlarını saxla.</p>
+                    <span class="card-arrow">↗</span>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-icon">▣</div>
+                    <h2>TƏQVİM</h2>
+                    <p>Görüşlərini və gündəlik fəaliyyətlərini izlə.</p>
+                    <span class="card-arrow">↗</span>
+                </div>
+
+            </section>
+
+
+            <footer class="dashboard-footer">
+                PRIMEAPP © 2026 — PLANLA. İNKİŞAF ET. UĞUR QAZAN.
+            </footer>
+
+        </main>
+    </div>
+
+
+    <!-- PRIME SOCIAL CENTER -->
+    <div class="prime-social" id="primeSocial">
+
+        <!-- SOSİAL SOL MENYU -->
+        <aside class="ps-sidebar">
+
+            <div class="ps-logo">
+                PRIME<span>SOCIAL</span>
+            </div>
+
+            <div class="ps-user">
+                <div class="ps-avatar">P</div>
+
+                <div>
+                    <h3>İstifadəçi</h3>
+                    <p>PRIME MEMBER</p>
+                </div>
+            </div>
+
+            <p class="ps-menu-title">SOSİAL MENYU</p>
+
+            <nav class="ps-navigation">
+                <div class="ps-nav-item active">⌂ Ana səhifə</div>
+                <div class="ps-nav-item">◎ İnsanları kəşf et</div>
+                <div class="ps-nav-item">♧ Dostlar</div>
+                <div class="ps-nav-item">✉ Mesajlar</div>
+                <div class="ps-nav-item">☎ Zənglər</div>
+                <div class="ps-nav-item">◉ Kontaktlar</div>
+            </nav>
+
+            <div class="ps-sidebar-bottom">
+
+                <div class="ps-nav-item">⚙ Tənzimləmələr</div>
+
+                <button id="closeSocialCenter">
+                    ← PRIMEAPP-ə qayıt
+                </button>
+
+                <p>PRIME SOCIAL v1.0</p>
+
+            </div>
+
+        </aside>
+
+
+        <!-- SOSİAL ƏSAS MƏZMUN -->
+        <main class="ps-main">
+
+            <header class="ps-topbar">
+
+                <div>
+                    <span class="ps-eyebrow">YOUR SOCIAL WORLD</span>
+                    <h2>Sosial mərkəz</h2>
+                </div>
+
+                <div class="ps-top-actions">
+                    <div class="ps-notification">♧</div>
+                    <div class="ps-profile-avatar">P</div>
+                </div>
+
+            </header>
+
+
+            <!-- BÖYÜK SOSİAL BANER -->
+            <section class="ps-hero">
+
+                <div class="ps-hero-content">
+
+                    <span>WELCOME TO PRIME SOCIAL</span>
+
+                    <h1>
+                        Dünyanı kəşf et.<br>
+                        Yeni dostluqlar qur.
+                    </h1>
+
+                    <p>
+                        Yeni insanlarla tanış ol, dostlarını tap
+                        və hər zaman əlaqədə qal.
+                    </p>
+
+                    <div class="ps-hero-buttons">
+                        <button>İNSANLARI KƏŞF ET ↗</button>
+                        <span>PRIME SOCIAL EXPERIENCE</span>
+                    </div>
+
+                </div>
+
+                <div class="ps-hero-art">
+                    <div class="ps-orbit orbit-one"></div>
+                    <div class="ps-orbit orbit-two"></div>
+                    <div class="ps-orbit orbit-three"></div>
+                    <div class="ps-orbit-center">P</div>
+                </div>
+
+            </section>
+
+<!-- İNSANLARI KƏŞF ET VƏ MƏXFİLİK -->
+<section class="ps-discover-panel">
+
+    <div class="ps-discover-heading">
+        <div>
+            <span>PRIME SOCIAL DISCOVERY</span>
+            <h2>İnsanları kəşf et</h2>
+            <p>Yeni insanlarla tanış olmaq üçün görünürlüğünü idarə et.</p>
+        </div>
+    </div>
+
+    <div class="ps-privacy-box">
+
+        <div>
+            <h3>🌍 Kəşfə açıq ol</h3>
+            <p>
+                Bu seçimi aktiv etdikdə profilin digər PRIME SOCIAL
+                istifadəçilərinin axtarışında görünə bilər.
+            </p>
+        </div>
+
+        <label class="ps-toggle">
+            <input type="checkbox" id="discoverableToggle">
+            <span class="ps-toggle-slider"></span>
+        </label>
+
+    </div>
+
+    <div class="ps-search-area">
+        <div>
+            <h3>İstifadəçilər</h3>
+            <p id="discoverStatus">Axtarışa başlamaq üçün düyməyə bas.</p>
+        </div>
+
+        <button id="discoverPeopleBtn">
+            İNSANLARI AXTAR ↗
+        </button>
+    </div>
+
+    <div class="ps-results-grid" id="discoverResults">
+        <p class="ps-empty-message">
+            Hələ axtarış aparılmayıb.
+        </p>
+    </div>
+
+</section>
+<!-- END DISCOVERY -->
+
+
+            <!-- STATİSTİKA -->
+            <section class="ps-stat-grid">
+
+                <div class="ps-stat-card">
+                    <span>♧</span>
+                    <p>DOSTLAR</p>
+                    <h2>--</h2>
+                    <small>Sənin dostların</small>
+                </div>
+
+                <div class="ps-stat-card">
+                    <span>✉</span>
+                    <p>MESAJLAR</p>
+                    <h2>--</h2>
+                    <small>Söhbətlərin</small>
+                </div>
+
+                <div class="ps-stat-card">
+                    <span>◎</span>
+                    <p>DOSTLUQ SORĞULARI</p>
+                    <h2>--</h2>
+                    <small>Gözləyən sorğular</small>
+                </div>
+
+                <div class="ps-stat-card">
+                    <span>🌍</span>
+                    <p>YAXINLIQ</p>
+                    <h2>25 KM</h2>
+                    <small>Seçilmiş radius</small>
+                </div>
+
+            </section>
+
+
+            <!-- YENİ İNSANLAR -->
+            <section class="ps-content-section">
+
+                <div class="ps-section-heading">
+                    <div>
+                        <span>DISCOVER PEOPLE</span>
+                        <h2>Yeni insanlarla tanış ol</h2>
+                    </div>
+
+                    <span class="ps-view-all">HAMISINI GÖR ↗</span>
+                </div>
+
+
+                <div class="ps-people-grid">
+
+                    <div class="ps-person-card">
+                        <div class="ps-person-cover cover-one"></div>
+                        <div class="ps-person-avatar">A</div>
+
+                        <div class="ps-person-info">
+                            <h3>Yeni istifadəçi</h3>
+                            <p>PRIME SOCIAL üzvü</p>
+                            <button>+ DOSTLUQ GÖNDƏR</button>
+                        </div>
+                    </div>
+
+
+                    <div class="ps-person-card">
+                        <div class="ps-person-cover cover-two"></div>
+                        <div class="ps-person-avatar">M</div>
+
+                        <div class="ps-person-info">
+                            <h3>Yeni istifadəçi</h3>
+                            <p>PRIME SOCIAL üzvü</p>
+                            <button>+ DOSTLUQ GÖNDƏR</button>
+                        </div>
+                    </div>
+
+
+                    <div class="ps-person-card">
+                        <div class="ps-person-cover cover-three"></div>
+                        <div class="ps-person-avatar">R</div>
+
+                        <div class="ps-person-info">
+                            <h3>Yeni istifadəçi</h3>
+                            <p>PRIME SOCIAL üzvü</p>
+                            <button>+ DOSTLUQ GÖNDƏR</button>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SOSİAL ƏLAVƏLƏR -->
+            <section class="ps-bottom-grid">
+
+                <div class="ps-bottom-card">
+                    <div class="ps-bottom-icon">👥</div>
+                    <h3>Kontaktlarını tap</h3>
+                    <p>Telefonundakı tanışlarını PRIMEAPP-də kəşf et.</p>
+                    <span>ƏTRAFLI →</span>
+                </div>
+
+                <div class="ps-bottom-card">
+                    <div class="ps-bottom-icon">✉</div>
+                    <h3>Mesajlaşmağa başla</h3>
+                    <p>Dostlarınla şəxsi söhbətlərini bir məkanda saxla.</p>
+                    <span>ƏTRAFLI →</span>
+                </div>
+
+                <div class="ps-bottom-card">
+                    <div class="ps-bottom-icon">☎</div>
+                    <h3>Əlaqədə qal</h3>
+                    <p>Səsli və video zənglərlə ünsiyyət qur.</p>
+                    <span>ƏTRAFLI →</span>
+                </div>
+
+            </section>
+
+
+            <footer class="ps-footer">
+                PRIME SOCIAL © 2026 — CONNECT YOUR WORLD.
+            </footer>
+
+        </main>
+
+    </div>
+    <!-- END PRIME SOCIAL -->
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+    <script type="module" src="./firebase.js"></script>
+
+</body>
+</html>
